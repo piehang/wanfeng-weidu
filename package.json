@@ -1,0 +1,30 @@
+{
+  "name": "wanfeng-weidu",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "《晚风未读》— Web 端校园恋爱剧情冒险游戏",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "npm run compile:ink && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "extract:ink": "npx tsx scripts/extract-ink.ts",
+    "compile:ink": "npx tsx scripts/compile-ink.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "inkjs": "^2.2.3",
+    "pixi.js": "^7.4.2",
+    "tone": "^15.0.4",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
