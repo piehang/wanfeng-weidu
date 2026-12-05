@@ -834,6 +834,15 @@ export class Director {
   }
 
   private finishEndingFlow(): void {
+    voiceStudioPlayer.stop();
+    voiceStudioPlayer.clearPrefetchQueue();
+    this.choiceTimer.stop();
+    this.choicePanel.hide();
+    this.dialogueBox.setVisible(false);
+    this.responseRing.setVisible(false);
+    this.phoneOverlay.close();
+    this.stage.showCg('close');
+
     const s = gameStore.getState();
     const ending: EndingId = resolveEnding(s);
     const info = ENDING_INFO[ending];
