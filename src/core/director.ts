@@ -62,6 +62,7 @@ export class Director {
   private devPanel: DevPanel;
 
   private busy = false;
+  private loopGen = 0;
   private waitingForClick = false;
   private clickResolver: (() => void) | null = null;
   private pendingTimerCmd: { seconds: number; hesitate: number; node: string } | null = null;
@@ -229,11 +230,9 @@ export class Director {
     this.choiceTimer.stop();
     this.choicePanel.hide();
     this.timingJudge.clear();
-    this.waitingForClick = false;
-    this.clickResolver = null;
+    this.resetLoopState();
     this.runner.pushStoreToInk();
     this.runner.jumpToKnot(knot);
-    this.busy = false;
     void this.pumpLoop();
   }
 
@@ -281,9 +280,7 @@ export class Director {
     this.choiceTimer.stop();
     this.choicePanel.hide();
     this.timingJudge.clear();
-    this.waitingForClick = false;
-    this.clickResolver = null;
-    this.busy = false;
+    this.resetLoopState();
 
     gameStore.getState().replaceAll(slot.gameState);
     this.runner.createFreshStory();
@@ -343,12 +340,20 @@ export class Director {
     }
   }
 
+  private resetLoopState(): void {
+    this.loopGen += 1;
+    this.waitingForClick = false;
+    this.clickResolver = null;
+    this.busy = false;
+  }
+
   private async pumpLoop(): Promise<void> {
     if (this.busy) return;
     this.busy = true;
+    const myGen = this.loopGen;
 
     try {
-      while (this.inGame) {
+      while (this.inGame && myGen === this.loopGen) {
         if (this.runner.canContinue()) {
           const step = this.runner.step();
           if (!step) break;
@@ -428,11 +433,18 @@ export class Director {
         }
 
         // End of Ink flow -> resolve ending if not already shown
-        this.finishEndingFlow();
+        if (myGen === this.loopGen) {
+          this.finishEndingFlow();
+        }
         break;
       }
+    } catch (err) {
+      console.error('[晚风未读] pumpLoop error:', err);
+      eventBus.emit('ui:toast', { text: '⚠️ 剧情推进遇到异常，请尝试读档或刷新页面' });
     } finally {
-      this.busy = false;
+      if (myGen === this.loopGen) {
+        this.busy = false;
+      }
     }
   }
 

@@ -189,7 +189,7 @@
     # sfx:msg_xiaoman
     陈小满：快滚下来，迟到了林老师真要让我们写双倍观察笔记！
 
-# wait:0.8
+- # wait:0.8
 # phone:close
 # sfx:ui_close
 # bgm:stop fade:1.2
@@ -417,7 +417,7 @@
     江屿：在图书馆见过很多次，不小心就把名字记住了。
 
 // ---------- 小满起哄与搞笑收场 ----------
-# bgm:xiaoman layer:2 fade:0.6
+- # bgm:xiaoman layer:2 fade:0.6
 # char:jiangyu pos:right in:fade
 # char:xiaoman pos:left in:fade
 # exp:xm_smug # motion:xm_lean_in who:xiaoman
@@ -504,7 +504,7 @@
     # exp:zh_calm # motion:zh_recall who:zhou
     老周：没几个，期末刚考完，小年轻们都撒欢去了。
 
-# exp:zh_reminisce # motion:zh_glasses who:zhou
+- # exp:zh_reminisce # motion:zh_glasses who:zhou
 老周：不过靠窗 7 号座位那个挂着老相机的孩子，倒是刚走没一会儿。
 
 （你插书的手顿了一下。）
@@ -580,7 +580,7 @@
     （你克制住好奇心，没有去抽那截露出来的照片白边，只是把它轻轻推回书页缝隙里。）
 
 // ---------- 节点 D1-DI1：写日记 1（必写教学） ----------
-# wait:0.5
+- # wait:0.5
 （目光重新落回第一页那行工整的字——“如果当面说不出来，至少写下来。——给坐在这里的你”。）
 （桌上正好放着一支黑色中性笔，笔帽还没扣紧。莫名地，你觉得写下这行字的人，此刻正隔着一段看不见的距离，安静地等着有人回应。）
 
@@ -699,7 +699,7 @@
     江屿：嗯，没关系。这个点发消息，吵到你准备休息了吧。
 
 // ---------- 过渡铺垫：有害沉默 D1-K1 ----------
-# wait:0.9
+- # wait:0.9
 # typing_status from:jiangyu duration:3.0
 # wait:1.2
 # typing_status from:jiangyu duration:2.6
@@ -796,7 +796,7 @@
     # sfx:msg_jiangyu
     江屿：早点睡吧。晚安。
 
-# wait:1.0
+- # wait:1.0
 # phone:close
 # sfx:ui_close
 # bgm:stop fade:2.0
@@ -877,7 +877,7 @@
 * [（时间不早了，直接收起手机出门）]
     # wait:0.3
 
-# phone:close
+- # phone:close
 # sfx:ui_close
 # bgm:stop fade:1.0
 # fx:fade_black
@@ -1024,7 +1024,7 @@
     江屿：……你刚才自己念出来的。
 
 // ---------- 两分支合流 ----------
-# bgm:daily layer:1 fade:0.8
+- # bgm:daily layer:1 fade:0.8
 # exp:xm_shock who:xiaoman
 # sfx:msg_group
 
@@ -1087,7 +1087,7 @@
     # exp:flustered # motion:look_away who:jiangyu
     江屿：……没什么。只是习惯先看看取景框里的样子。
 
-{ d2_ph0_caught:
+- { d2_ph0_caught:
     # exp:smile # motion:laugh_soft who:jiangyu
     江屿：对了，走廊的采光记录……下午如果画不完，可以找我借尺子。
 }
@@ -1268,7 +1268,7 @@
     江屿：有时候，不用勉强挤出一句话，反而轻松很多。
 
 // ---------- 节点 D2-VF1：透过取景框看（为终章取景铺垫） ----------
-# wait:0.6
+- # wait:0.6
 # bgm:heartbeat layer:2 fade:1.5
 # exp:calm # motion:hand_over who:jiangyu
 
@@ -1317,7 +1317,7 @@
 
     （你忍着笑把旧拍立得轻轻挂回{JY_TA}手里，顺手用自己的手机飞快抓拍了{JY_TA}红着耳朵抬手挡镜头的背影。那一瞬间，被完整留在了你的相册里。）
 
-# wait:0.6
+- # wait:0.6
 # sfx:school_bell
 # wait:0.8
 
@@ -1510,7 +1510,7 @@
     # exp:xm_smug # motion:xm_laugh who:xiaoman
     陈小满：不愧是发小，连没有芋圆的悲伤都要平分！老板，两杯都加双倍椰果！
 
-# sfx:register
+- # sfx:register
 # wait:0.6
 
 （端着两杯冰得冒水珠的奶茶坐回窗边。小满狠狠吸了一大口椰果，终于缓过气来，接着神秘兮兮地把身子往前一倾，压低了嗓门。）
@@ -1545,7 +1545,7 @@
     # exp:xm_soft who:xiaoman
     陈小满：对吧对吧！我就说我直觉准！不过你也别多想，我看江屿每次看你的时候，眼神倒不像藏着坏心眼，反而有点……怎么说呢，像特别怕错过什么似的。
 
-# wait:0.4
+- # wait:0.4
 （窗外斜阳正好落进玻璃窗，把桌上的两杯奶茶照得琥珀一样透亮。你刚抿了一口奶盖，嘴角还沾着一点白沫，对面的小满眼睛突然一亮。）
 
 # exp:xm_grin # motion:xm_lean_in who:xiaoman
@@ -1771,7 +1771,7 @@
     # wait:0.6
     （你盯着那行灰色提示停了两秒，终究没有敲下问号。深夜里谁都有打完字又觉得没必要发出去的时候吧。）
 
--> day2_night_end
+- -> day2_night_end
 
 
 // ---------- 周二全章收尾 ----------
