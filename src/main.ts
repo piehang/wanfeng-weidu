@@ -1,5 +1,6 @@
 import './ui/styles/main.css';
 import { Director } from './core/director';
+import { BootPreloader } from './core/preloader';
 
 async function bootstrap() {
   const stageRoot = document.getElementById('stage-root');
@@ -8,8 +9,13 @@ async function bootstrap() {
     throw new Error('Missing #stage-root or #ui-root');
   }
 
+  const preloader = new BootPreloader();
+  preloader.mount(uiRoot);
+
   const director = new Director(stageRoot, uiRoot);
-  await director.init();
+  await preloader.run(director.init());
+  await preloader.dismiss();
+  preloader.warmupSecondary();
 }
 
 bootstrap().catch((err) => {

@@ -1055,3 +1055,92 @@ body,
   z-index: 95;
   color: #e9e4f8;
 }
+
+/* ---------- Boot Preloader Overlay ---------- */
+.boot-preloader {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 24% 22%, rgba(244, 158, 120, 0.22), transparent 48%),
+    radial-gradient(circle at 78% 76%, rgba(138, 114, 212, 0.24), transparent 52%),
+    linear-gradient(155deg, #100d1c 0%, #1c1630 55%, #120f20 100%);
+  color: #fff6e8;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.boot-preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-preloader-card {
+  width: min(440px, 86%);
+  padding: 36px 34px 32px;
+  border-radius: 20px;
+  background: rgba(20, 17, 34, 0.72);
+  border: 1px solid rgba(255, 224, 185, 0.2);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.boot-preloader-kicker {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: rgba(255, 214, 168, 0.72);
+  margin-bottom: 10px;
+}
+
+.boot-preloader-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #fff6e6;
+  text-shadow: 0 6px 24px rgba(244, 158, 120, 0.28);
+}
+
+.boot-preloader-sub {
+  margin: 12px 0 26px;
+  font-size: 13px;
+  color: rgba(235, 226, 245, 0.75);
+  letter-spacing: 0.04em;
+}
+
+.boot-preloader-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.boot-preloader-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f3a678 0%, #f6c98e 55%, #b9a4f5 100%);
+  box-shadow: 0 0 14px rgba(246, 198, 138, 0.55);
+  transition: width 0.22s ease-out;
+}
+
+.boot-preloader-meta {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(235, 226, 245, 0.72);
+}
+
+.boot-preloader-percent {
+  font-variant-numeric: tabular-nums;
+  color: #ffd9a8;
+  font-weight: 600;
+}
